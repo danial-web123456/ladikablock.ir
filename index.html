@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لادیکا | تولیدکننده بلوک‌های سبک</title>
+<style>
+
+:root{
+  --orange:#ff9d08;--orange2:#ffb12e;--orange-dark:#d97800;
+  --ink:#101010;--paper:rgba(255,246,231,.94);--line:#17120b;
+  --muted:#5b4630;--shadow:0 7px 0 rgba(20,13,4,.88);
+  --radius:18px;--content:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  margin:0;color:var(--ink);font-family:Tahoma,"Segoe UI",Arial,sans-serif;
+  background-color:#ff9e08;
+  background-image:
+    radial-gradient(ellipse at 50% 50%,rgba(255,197,77,.55) 0 16%,transparent 17%),
+    radial-gradient(ellipse at 0 0,rgba(215,111,0,.22) 0 18%,transparent 19%),
+    radial-gradient(ellipse at 100% 100%,rgba(215,111,0,.20) 0 18%,transparent 19%);
+  background-size:32px 28px;background-attachment:fixed;
+  overflow-x:hidden;
+}
+a{color:inherit}
+button,input{font:inherit}
+.page{width:min( calc(100% - 48px), var(--content));margin:0 auto;padding:28px 0 34px}
+.hero{text-align:center;padding:10px 14px 24px}
+.logo{
+  width:clamp(112px,13vw,164px);height:clamp(112px,13vw,164px);
+  object-fit:cover;border:3px solid var(--ink);border-radius:20px;background:#fff;
+  box-shadow:6px 7px 0 var(--ink);transition:transform .25s ease,box-shadow .25s ease
+}
+.logo:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:8px 10px 0 var(--ink)}
+.tagline{font-size:clamp(19px,2.2vw,29px);font-weight:900;margin:20px 0 8px;letter-spacing:-.5px}
+.subtag{font-size:clamp(12px,1.15vw,15px);line-height:2;margin:0 auto;max-width:760px}
+nav{
+  position:sticky;top:10px;z-index:50;background:#080808;color:#fff;
+  border:2px solid #080808;border-radius:14px;padding:10px 14px;
+  display:flex;justify-content:center;align-items:center;gap:clamp(5px,1vw,13px);
+  box-shadow:0 5px 0 rgba(0,0,0,.4);flex-wrap:wrap;backdrop-filter:blur(12px)
+}
+nav a,nav button{
+  font-family:inherit;text-decoration:none;color:white;font-size:clamp(11px,.95vw,13px);
+  font-weight:700;background:none;border:0;padding:9px 12px;cursor:pointer;
+  border-radius:8px;white-space:nowrap;transition:background .2s,color .2s,transform .2s
+}
+nav a:hover,nav button:hover{background:var(--orange);color:#111;transform:translateY(-1px)}
+nav a:focus-visible,nav button:focus-visible,.btn:focus-visible,input:focus-visible{
+  outline:3px solid #fff;outline-offset:3px
+}
+main{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:26px}
+section.card{
+  grid-column:span 12;margin:0;padding:clamp(22px,3vw,38px);
+  background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);scroll-margin-top:105px;position:relative;overflow:hidden;
+  transition:transform .22s ease,box-shadow .22s ease
+}
+section.card:hover{transform:translateY(-2px);box-shadow:0 9px 0 rgba(20,13,4,.88)}
+h2{
+  font-size:clamp(19px,1.8vw,25px);margin:0 0 20px;text-align:right;
+  text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;
+  font-weight:900
+}
+p{font-size:clamp(13px,1.1vw,15px);line-height:2.2;margin:10px 0;text-align:justify}
+.products{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px}
+.product{
+  min-height:150px;background:rgba(255,255,255,.7);border:2px solid #111;
+  border-radius:14px;box-shadow:3px 4px 0 #111;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:18px 10px;
+  font-size:clamp(12px,1vw,14px);font-weight:900;line-height:1.9;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease
+}
+.product:hover{transform:translateY(-5px);box-shadow:4px 8px 0 #111;background:#fff}
+.product .cube{font-size:34px;margin-bottom:12px;line-height:1}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.project-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-photo{display:block;position:relative;overflow:hidden;min-height:260px;border:2px solid #111;border-radius:14px;box-shadow:3px 4px 0 #111;background:#eee;text-decoration:none}
+.project-photo img{display:block;width:100%;height:100%;min-height:260px;max-height:390px;object-fit:cover;transition:transform .35s ease}
+.project-photo:hover img{transform:scale(1.045)}
+.project-photo span{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.82);color:#fff;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:800}
+@media(max-width:650px){.project-gallery{grid-template-columns:1fr}.project-photo,.project-photo img{min-height:220px}}
+
+.placeholder{
+  min-height:210px;border:2px dashed #4b351c;border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,214,157,.55));
+  box-shadow:3px 4px 0 #111;display:flex;align-items:flex-end;justify-content:space-between;
+  padding:18px;font-size:clamp(11px,1vw,13px);color:#333
+}
+.placeholder span:first-child{align-self:flex-start}
+.certs{min-height:150px}
+.about ul{padding-right:24px;font-size:clamp(12px,1.05vw,14px);line-height:2.5}
+.contactbox{
+  border:2px solid #111;border-radius:14px;background:rgba(255,255,255,.58);
+  padding:clamp(18px,2.5vw,30px);text-align:center;margin-top:18px
+}
+.phone{font-size:clamp(20px,2vw,26px);font-weight:900;color:#b51616;direction:ltr;display:inline-block;margin:10px}
+.manager{font-size:clamp(12px,1vw,14px);font-weight:bold}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:15px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+  background:#080808;color:#fff;border:2px solid #080808;border-radius:9px;
+  padding:10px 20px;text-decoration:none;font-family:inherit;font-size:13px;
+  font-weight:800;cursor:pointer;transition:transform .2s,background .2s,color .2s
+}
+.btn:hover{background:var(--orange);color:#111;transform:translateY(-2px)}
+.register{margin-top:0!important}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:900}
+input{
+  width:100%;min-height:48px;padding:12px 14px;border:1.5px solid #222;
+  border-radius:9px;background:rgba(255,255,255,.9);font:14px Tahoma;outline:none;
+  transition:border .2s,box-shadow .2s
+}
+input:focus{border-color:#d97800;box-shadow:0 0 0 4px rgba(255,157,8,.25)}
+.formnote{font-size:11px;color:#6a3b00;line-height:2;margin-top:15px}
+.status{font-size:13px;margin-top:12px;min-height:22px;font-weight:bold}
+footer{text-align:center;border-top:2px solid rgba(0,0,0,.55);padding:22px 8px;font-size:12px;margin-top:28px}
+.top-button{
+  position:fixed;left:22px;bottom:22px;z-index:40;width:46px;height:46px;
+  border:2px solid #111;border-radius:50%;background:#080808;color:#fff;
+  box-shadow:3px 4px 0 #111;font-size:20px;cursor:pointer;display:none
+}
+.top-button.visible{display:block}
+@media(min-width:900px){
+  #products,#projects{grid-column:span 12}
+  #licenses{grid-column:span 5}
+  #about{grid-column:span 7}
+  #contact,#register{grid-column:span 12}
+}
+@media(max-width:899px){
+  .page{width:min(calc(100% - 32px),760px);padding-top:20px}
+  main{gap:18px;margin-top:20px}
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #licenses,#about{grid-column:span 12}
+}
+@media(max-width:600px){
+  .page{width:calc(100% - 22px);padding:12px 0 24px}
+  .hero{padding-bottom:16px}
+  nav{top:5px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:8px}
+  nav a,nav button{font-size:11px;padding:8px 10px}
+  main{gap:15px;margin-top:18px}
+  section.card{padding:20px 16px;border-radius:14px;box-shadow:3px 4px 0 #111}
+  h2{margin-bottom:15px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product{min-height:120px;padding:12px 8px}
+  .projects{grid-template-columns:1fr}
+  .placeholder{min-height:155px}
+  .formgrid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .actions .btn{flex:1 1 100px}
+  .top-button{left:14px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+
+.small-note{font-size:12px;line-height:2;color:#555;margin-top:12px} #preinvoice textarea{max-width:100%;box-sizing:border-box} #preinvoice .field{min-width:0} 
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero" id="home">
+<img class="logo" src="assets/ladika-logo.webp" alt="لوگوی لادیکا">
+<div class="tagline">سبکی در ساخت، استحکام در ماندگاری</div>
+<p class="subtag">تولیدکننده بلوک‌های سبک و غیر باربر سیمانی با کیفیت و استاندارد</p>
+</header>
+
+<nav aria-label="منوی اصلی">
+<a href="#products">محصولات</a>
+<a href="#projects">پروژه‌ها</a>
+<a href="#licenses">مجوزها</a>
+<a href="#about">درباره ما</a>
+<a href="#contact">تماس</a>
+<a href="#register">ثبت‌نام</a>
+<button type="button" onclick="setLang('fa')">فارسی</button>
+<button type="button" onclick="setLang('en')">English</button>
+<button type="button" onclick="setLang('ar')">العربية</button>
+</nav>
+
+<main>
+<section class="card" id="products">
+<h2 data-fa="محصولات لادیکا" data-en="LADIKA Products" data-ar="منتجات لاديكا">محصولات لادیکا</h2>
+<p data-fa="لادیکا تولیدکننده بلوک‌های سبک سیمانی برای دیوارهای داخلی و غیرباربر است. محصولات ما با هدف کاهش وزن ساختمان و آسان‌تر شدن اجرای دیوار تولید می‌شوند."
+data-en="LADIKA produces lightweight cement blocks for interior and non-load-bearing walls, designed to reduce building weight and make wall construction easier."
+data-ar="لاديكا منتجة للبلوكات الإسمنتية الخفيفة للجدران الداخلية وغير الحاملة، بهدف تقليل وزن المبنى وتسهيل تنفيذ الجدران.">لادیکا تولیدکننده بلوک‌های سبک سیمانی برای دیوارهای داخلی و غیرباربر است. محصولات ما با هدف کاهش وزن ساختمان و آسان‌تر شدن اجرای دیوار تولید می‌شوند.</p>
+<div class="products">
+<div class="product"><span class="cube">▦</span><span>لادیکا ۱۰ دوجداره</span></div>
+<div class="product"><span class="cube">▦</span><span>لادیکا ۱۵ دوجداره</span></div>
+<div class="product"><span class="cube">▦</span><span>لادیکا ۱۵ سه‌جداره</span></div>
+<div class="product"><span class="cube">▦</span><span>لادیکا ۱۵ چهارجداره</span></div>
+<div class="product"><span class="cube">▦</span><span>لادیکا ۲۰ سه‌جداره</span></div>
+</div>
+</section>
+
+<section class="card" id="projects">
+<h2 data-fa="پروژه‌های لادیکا" data-en="LADIKA Projects" data-ar="مشاريع لاديكا">پروژه‌های لادیکا</h2>
+<p>نمونه‌ای از پروژه‌های ساختمانی اجراشده با استفاده از بلوک‌های لادیکا</p>
+<div class="projects project-gallery">
+<a class="project-photo" href="assets/project-1.jpg" target="_blank" rel="noopener"><img src="assets/project-1.jpg" alt="پروژه ساختمانی لادیکا شماره ۱"><span>پروژه ساختمانی شماره ۱</span></a>
+<a class="project-photo" href="assets/project-2.webp" target="_blank" rel="noopener"><img src="assets/project-2.webp" alt="پروژه ساختمانی لادیکا شماره ۲"><span>پروژه ساختمانی شماره ۲</span></a>
+<a class="project-photo" href="assets/project-3.jpg" target="_blank" rel="noopener"><img src="assets/project-3.jpg" alt="پروژه ساختمانی لادیکا شماره ۳"><span>پروژه ساختمانی شماره ۳</span></a>
+<a class="project-photo" href="assets/project-4.webp" target="_blank" rel="noopener"><img src="assets/project-4.webp" alt="پروژه ساختمانی لادیکا شماره ۴"><span>پروژه ساختمانی شماره ۴</span></a>
+</div>
+</section>
+
+<section class="card certs" id="licenses">
+<h2 data-fa="استانداردها و مجوزها" data-en="Standards & Licenses" data-ar="المعايير والتراخيص">استانداردها و مجوزها</h2>
+<p>مستندات، مجوزها و گواهی‌های مربوط به فعالیت و محصولات لادیکا در این قسمت نمایش داده خواهند شد.</p>
+</section>
+
+<section class="card about" id="about">
+<h2 data-fa="درباره لادیکا" data-en="About LADIKA" data-ar="عن لاديكا">درباره لادیکا</h2>
+<p>مجموعه لادیکا فعالیت خود را از سال ۱۳۹۵ در شهر مشهد آغاز کرده است. این مجموعه در زمینه تولید بلوک‌های سبک و غیر باربر سیمانی فعالیت می‌کند و تلاش دارد محصولاتی کاربردی، بادوام و باکیفیت برای صنعت ساختمان ارائه دهد.</p>
+<ul>
+<li>تولید بلوک‌های سبک سیمانی</li>
+<li>تمرکز بر کیفیت و دوام محصولات</li>
+<li>توجه به نیازهای اجرایی صنعت ساختمان</li>
+<li>ارائه راهکارهای مناسب برای دیوارهای غیرباربر</li>
+</ul>
+</section>
+
+<section class="card" id="contact">
+<h2 data-fa="تماس با لادیکا" data-en="Contact LADIKA" data-ar="اتصل بلاديكا">تماس با لادیکا</h2>
+<p>برای دریافت اطلاعات محصولات، استعلام قیمت و راهنمایی خرید با ما در ارتباط باشید.</p>
+<div class="contactbox">
+<div class="manager">مدیر فروش: آقای دکتر نعمتی</div>
+<a class="phone" href="tel:09204030400">۰۹۲۰۴۰۳۰۴۰۰</a>
+<div class="actions">
+<a class="btn" href="#preinvoice">درخواست پیش‌فاکتور</a> <a class="btn" href="https://eitaa.com/ladikablock" target="_blank" rel="noopener">ایتا</a>
+</div>
+</div>
+</section>
+
+
+<section class="card" id="preinvoice">
+  <h2 data-fa="درخواست پیش‌فاکتور" data-en="Pro Forma Invoice Request" data-ar="طلب فاتورة مبدئية">درخواست پیش‌فاکتور</h2>
+  <p>مشخصات درخواست خود را وارد کنید. متن آماده می‌شود تا بتوانید آن را برای واحد فروش لادیکا ارسال کنید.</p>
+  <form id="preinvoiceForm">
+    <div class="formgrid">
+      <div class="field"><label for="piName">نام و نام خانوادگی</label><input id="piName" required placeholder="نام درخواست‌کننده"></div>
+      <div class="field"><label for="piPhone">شماره همراه</label><input id="piPhone" required inputmode="tel" placeholder="مثلاً 09xxxxxxxxx"></div>
+      <div class="field"><label for="piProduct">محصول موردنظر</label>
+        <select id="piProduct" required>
+          <option value="">انتخاب محصول</option>
+          <option>لادیکا ۱۰ دوجداره</option><option>لادیکا ۱۵ دوجداره</option>
+          <option>لادیکا ۱۵ سه‌جداره</option><option>لادیکا ۱۵ چهارجداره</option>
+          <option>لادیکا ۲۰ سه‌جداره</option><option>چند نوع محصول</option>
+        </select>
+      </div>
+      <div class="field"><label for="piQty">تعداد موردنیاز (عدد)</label><input id="piQty" type="number" min="1" required placeholder="تعداد"></div>
+      <div class="field"><label for="piCity">شهر / محل پروژه</label><input id="piCity" placeholder="شهر محل تحویل"></div>
+      <div class="field"><label for="piDetails">توضیحات تکمیلی</label><textarea id="piDetails" rows="3" placeholder="زمان موردنیاز، آدرس پروژه یا توضیحات دیگر"></textarea></div>
+    </div>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn" type="submit">آماده‌سازی متن درخواست</button>
+      <a class="btn" href="tel:09204030400">تماس با واحد فروش</a>
+    </div>
+    <p id="piStatus" role="status" aria-live="polite"></p>
+    <textarea id="piOutput" rows="7" readonly style="display:none;width:100%;margin-top:12px"></textarea>
+    <div class="actions" id="piActions" style="display:none;margin-top:10px">
+      <button class="btn" type="button" id="piCopy">کپی متن درخواست</button>
+      <a class="btn" href="https://eitaa.com/ladikablock" target="_blank" rel="noopener">رفتن به کانال ایتا</a>
+    </div>
+    <p class="small-note">توجه: این فرم اطلاعات را مستقیماً در سایت ذخیره یا ارسال نمی‌کند؛ متن درخواست را آماده می‌کند تا پس از کپی، برای فروش ارسال کنید یا با شماره بالا تماس بگیرید.</p>
+  </form>
+</section>
+
+<section class="card register" id="register">
+<h2>ثبت‌نام کاربران</h2>
+<p>برای ایجاد حساب کاربری در سایت لادیکا، اطلاعات خود را وارد کنید.</p>
+<form id="registerForm">
+<div class="formgrid">
+<div class="field"><label for="first">نام</label><input id="first" name="first" autocomplete="given-name" required placeholder="نام"></div>
+<div class="field"><label for="last">نام خانوادگی</label><input id="last" name="last" autocomplete="family-name" required placeholder="نام خانوادگی"></div>
+<div class="field"><label for="mobile">شماره همراه</label><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" pattern="09[0-9]{9}" required placeholder="09xxxxxxxxx"></div>
+<div class="field"><label for="email">ایمیل</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="example@email.com"></div>
+<div class="field full"><label for="password">رمز عبور</label><input id="password" name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="حداقل ۸ کاراکتر"></div>
+</div>
+<button class="btn" style="margin-top:12px" type="submit">ثبت‌نام</button>
+<div class="status" id="formStatus" role="status" aria-live="polite"></div>
+<p class="formnote">این نسخه نمایشی است؛ اطلاعات ثبت‌نام به سرور ارسال یا ذخیره نمی‌شود. برای ثبت‌نام واقعی و نگهداری امن رمز عبور، اتصال به سامانه سمت سرور لازم است.</p>
+</form>
+</section>
+</main>
+<footer>تمامی حقوق این وب‌سایت متعلق به لادیکا است.</footer>
+</div>
+<button class="top-button" id="topButton" type="button" aria-label="بازگشت به بالای صفحه" title="بازگشت به بالا">↑</button>
+<script>
+const topButton=document.getElementById('topButton');
+window.addEventListener('scroll',()=>topButton.classList.toggle('visible',window.scrollY>450),{passive:true});
+topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+function setLang(lang){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  document.querySelectorAll('[data-'+lang+']').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)});
+}
+document.getElementById('registerForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('formStatus').textContent='فرم تکمیل شد؛ اما ثبت واقعی کاربران تا زمان اتصال سایت به سرور فعال نیست. اطلاعاتی ذخیره یا ارسال نشد.';
+  document.getElementById('password').value='';
+});
+
+document.getElementById('preinvoiceForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const val = id => document.getElementById(id).value.trim();
+  const message = [
+    'درخواست پیش‌فاکتور لادیکا',
+    'نام و نام خانوادگی: ' + val('piName'),
+    'شماره همراه: ' + val('piPhone'),
+    'محصول: ' + val('piProduct'),
+    'تعداد: ' + val('piQty'),
+    'شهر / محل پروژه: ' + (val('piCity') || 'ذکر نشده'),
+    'توضیحات: ' + (val('piDetails') || 'ندارد')
+  ].join('\\n');
+  const out = document.getElementById('piOutput');
+  out.value = message;
+  out.style.display = 'block';
+  document.getElementById('piActions').style.display = 'flex';
+  document.getElementById('piStatus').textContent = 'متن درخواست آماده شد. آن را کپی کنید و برای واحد فروش ارسال کنید.';
+});
+document.getElementById('piCopy').addEventListener('click', async function(){
+  const out = document.getElementById('piOutput');
+  try {
+    await navigator.clipboard.writeText(out.value);
+    document.getElementById('piStatus').textContent = 'متن درخواست کپی شد؛ حالا می‌توانید آن را برای واحد فروش ارسال کنید.';
+  } catch(err) {
+    out.focus(); out.select();
+    document.getElementById('piStatus').textContent = 'متن را انتخاب کرده‌ایم؛ با Ctrl+C کپی کنید.';
+  }
+});
+
+</script>
+</body>
+</html>
